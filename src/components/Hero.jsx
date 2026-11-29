@@ -1,8 +1,29 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import { useLang } from '../i18n/LanguageContext'
 
+/* Slideshow bovenaan de homepage. Een foto toevoegen of weghalen: alleen
+   deze lijst aanpassen. 'pos' bepaalt welk deel van de foto in beeld
+   blijft op een breed scherm (de foto's zijn staand, dus er valt boven
+   en onder iets weg). */
+const SLIDES = [
+  { src: '/images/hero-motor.jpeg',   pos: 'center 45%' },
+  { src: '/images/hero-crew.jpeg',    pos: 'center 30%' },
+  { src: '/images/hero-gklasse.jpeg', pos: 'center 55%' },
+  { src: '/images/hero-auto.jpeg',    pos: 'center 50%' },
+  { src: '/images/g.jpeg',            pos: 'center 30%' },
+]
+const SLIDE_MS = 5000
+
 export default function Hero() {
+  const [slide, setSlide] = useState(0)
+  useEffect(() => {
+    // Wie 'minder beweging' heeft ingesteld, krijgt alleen de eerste foto.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = setInterval(() => setSlide(s => (s + 1) % SLIDES.length), SLIDE_MS)
+    return () => clearInterval(id)
+  }, [])
+
   const { t } = useLang()
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
@@ -24,18 +45,28 @@ export default function Hero() {
         position: 'absolute', inset: 0,
         scale: imgScale, opacity: imgOpacity,
       }}>
-        <img
-          src="/images/g.jpeg"
-          alt=""
-          aria-hidden="true"
-          fetchpriority="high"
-          decoding="async"
-          style={{
-            width: '100%', height: '100%', objectFit: 'cover',
-            objectPosition: 'center 30%',
-            filter: 'brightness(0.45) contrast(1.1)',
-          }}
-        />
+        <AnimatePresence initial={false}>
+          <motion.img
+            key={SLIDES[slide].src}
+            src={SLIDES[slide].src}
+            alt=""
+            aria-hidden="true"
+            fetchpriority={slide === 0 ? 'high' : undefined}
+            decoding="async"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.4, ease: 'easeInOut' }}
+            style={{
+              position: 'absolute', inset: 0,
+              width: '100%', height: '100%', objectFit: 'cover',
+              objectPosition: SLIDES[slide].pos,
+              filter: 'brightness(0.45) contrast(1.1)',
+            }}
+          />
+        </AnimatePresence>
+        {/* De volgende foto alvast laden, zodat de overgang niet hapert */}
+        <link rel="preload" as="image" href={SLIDES[(slide + 1) % SLIDES.length].src} />
         {/* Gradient overlays for cinematic depth */}
         <div style={{
           position: 'absolute', inset: 0,
