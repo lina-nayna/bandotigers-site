@@ -23,6 +23,10 @@ export const descriptions = {
     nl: 'Gelimiteerde Amsterdam Edition in zwart. Premium 240gsm jersey. Licht oversized. Tijgerprint met Amsterdam-detail.',
     fr: 'Amsterdam Edition limitée en noir. Jersey premium 240 g/m². Légèrement oversize. Tigre avec détail signature Amsterdam.',
   },
+  'bt-tee-stone-white': {
+    nl: 'Groot gotisch Bando Tigers-opschrift op de rug, in zwart op gebroken wit. Premium 240gsm jersey. Licht oversized.',
+    fr: 'Grand lettrage gothique Bando Tigers dans le dos, noir sur blanc cassé. Jersey premium 240 g/m². Légèrement oversize.',
+  },
   'tiger-tee-orange': {
     nl: 'Het meest uitgesproken stuk van de collectie. Premium 240gsm jersey. Licht oversized. Tijgerlogo in oranje ton-sur-ton. Val op zonder iets te zeggen.',
     fr: 'La pièce la plus audacieuse de la collection. Jersey premium 240 g/m². Légèrement oversize. Logo tigre orange ton sur ton. Démarque-toi sans dire un mot.',
@@ -51,6 +55,7 @@ export const details = {
   'Slightly oversized fit': { nl: 'Licht oversized fit', fr: 'Coupe légèrement oversize' },
   'Tiger logo at chest': { nl: 'Tijgerlogo op de borst', fr: 'Logo tigre sur la poitrine' },
   'Amsterdam tiger graphic': { nl: 'Amsterdam-tijgerprint', fr: 'Tigre Amsterdam' },
+  'Bando Tigers print on back': { nl: 'Bando Tigers-print op de rug', fr: 'Imprimé Bando Tigers dans le dos' },
   'Limited run': { nl: 'Gelimiteerde oplage', fr: 'Série limitée' },
   'Quick-dry fabric': { nl: 'Sneldrogende stof', fr: 'Tissu à séchage rapide' },
   'Elastic waistband with drawstring': { nl: 'Elastische tailleband met koord', fr: 'Taille élastique avec cordon' },
