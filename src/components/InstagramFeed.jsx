@@ -7,12 +7,12 @@ const INSTAGRAM_URL = 'https://www.instagram.com/bandotigers'
 
 // Placeholder posts — replace src with real Instagram image URLs once embedded
 const posts = [
-  { id: 1, img: '/images/x.jpeg', caption: 'Victory Hoodie — Off White', likes: '1.2K' },
-  { id: 2, img: '/images/trui.jpeg', caption: 'Victory Hoodie — Obsidian Black', likes: '987' },
-  { id: 3, img: '/images/xxxx.jpeg', caption: 'The Riders', likes: '2.1K' },
-  { id: 4, img: '/images/xxx.jpeg', caption: 'Iron Horse', likes: '1.8K' },
-  { id: 5, img: '/images/d.jpeg', caption: 'Victory Or Death', likes: '3.4K' },
-  { id: 6, img: '/images/r.jpeg', caption: 'Victory Hoodie II — Ivory', likes: '756' },
+  { id: 1, img: '/images/x.jpeg', caption: 'Victory Hoodie — Off White' },
+  { id: 2, img: '/images/trui.jpeg', caption: 'Victory Hoodie — Obsidian Black' },
+  { id: 3, img: '/images/xxxx.jpeg', caption: 'The Riders' },
+  { id: 4, img: '/images/xxx.jpeg', caption: 'Iron Horse' },
+  { id: 5, img: '/images/d.jpeg', caption: 'Victory Or Death' },
+  { id: 6, img: '/images/r.jpeg', caption: 'Bando Tigers' },
 ]
 
 function PostCard({ post, index }) {
@@ -63,7 +63,7 @@ function PostCard({ post, index }) {
           letterSpacing: '0.15em', color: 'rgba(255,255,255,0.8)',
           textTransform: 'uppercase',
         }}>
-          ♡ {post.likes}
+          {post.caption}
         </span>
       </motion.div>
     </motion.a>

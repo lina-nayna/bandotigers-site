@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { motion, useMotionValue, useSpring } from 'framer-motion'
+// Vercel Web Analytics: bezoekersaantallen zonder cookies, dus zonder toestemming.
+// Aanzetten in Vercel: Project -> Analytics -> Enable.
+import { Analytics } from '@vercel/analytics/react'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Ticker from './components/Ticker'
@@ -22,7 +25,9 @@ import TermsPage from './pages/TermsPage'
 import CookiePage from './pages/CookiePage'
 import ShopPage from './pages/ShopPage'
 import CartDrawer from './components/CartDrawer'
+import CookieConsent from './components/CookieConsent'
 import { CartProvider } from './context/CartContext'
+import { trackPageView } from './lib/analytics'
 import { LanguageProvider } from './i18n/LanguageContext'
 import './index.css'
 
@@ -92,6 +97,20 @@ function ScrollToTop() {
   return null
 }
 
+// Een SPA laadt geen nieuwe pagina's, dus Meta ziet navigaties anders niet.
+// De eerste pageview vuurt bij het laden van de pixel (lib/analytics.js).
+let lastTrackedPath = typeof window === 'undefined' ? null : window.location.pathname
+
+function RouteTracker() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    if (pathname === lastTrackedPath) return
+    lastTrackedPath = pathname
+    trackPageView()
+  }, [pathname])
+  return null
+}
+
 function HomePage() {
   return (
     <>
@@ -119,6 +138,7 @@ export default function App() {
       <LanguageProvider>
       <CartProvider>
         <ScrollToTop />
+        <RouteTracker />
         {!isMobile && <Cursor />}
         <CartDrawer />
         <Routes>
@@ -131,6 +151,8 @@ export default function App() {
           <Route path="/cookies" element={<CookiePage />} />
           <Route path="/shop" element={<ShopPage />} />
         </Routes>
+        <CookieConsent />
+        <Analytics />
       </CartProvider>
       </LanguageProvider>
     </BrowserRouter>

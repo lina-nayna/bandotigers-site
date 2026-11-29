@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect } from 'react'
 import { currentPrice, products } from '../data/products'
+import { trackAddToCart } from '../lib/analytics'
 
 const CartContext = createContext(null)
 
@@ -21,6 +22,7 @@ export function CartProvider({ children }) {
   }, [items])
 
   const addItem = (product, size) => {
+    trackAddToCart(product, size)
     setItems(prev => {
       const key = `${product.id}-${size}`
       const existing = prev.find(i => i.key === key)

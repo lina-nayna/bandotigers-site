@@ -1,5 +1,6 @@
 import { useParams, Link } from 'react-router-dom'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { trackViewContent } from '../lib/analytics'
 import { motion } from 'framer-motion'
 import Nav from '../components/Nav'
 import { products } from '../data/products'
@@ -15,6 +16,10 @@ export default function ProductPage() {
   const [selectedSize, setSelectedSize] = useState(null)
   const [added, setAdded] = useState(false)
   const { addItem } = useCart()
+
+  useEffect(() => {
+    if (product) trackViewContent(product)
+  }, [handle]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!product) {
     return (

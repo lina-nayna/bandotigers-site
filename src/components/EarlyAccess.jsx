@@ -1,57 +1,11 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { useLang } from '../i18n/LanguageContext'
-
-function useCountdown(targetDate) {
-  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 })
-  useEffect(() => {
-    const update = () => {
-      const diff = new Date(targetDate) - new Date()
-      if (diff <= 0) { setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 }); return }
-      setTimeLeft({
-        days: Math.floor(diff / 86400000),
-        hours: Math.floor((diff % 86400000) / 3600000),
-        minutes: Math.floor((diff % 3600000) / 60000),
-        seconds: Math.floor((diff % 60000) / 1000),
-      })
-    }
-    update()
-    const id = setInterval(update, 1000)
-    return () => clearInterval(id)
-  }, [targetDate])
-  return timeLeft
-}
-
-function CountUnit({ value, label }) {
-  return (
-    <div style={{ textAlign: 'center', minWidth: '70px' }}>
-      <div style={{
-        fontFamily: "'Playfair Display', serif",
-        fontSize: 'clamp(2.5rem, 6vw, 4rem)',
-        fontWeight: 900, color: 'var(--off-white)',
-        lineHeight: 1, letterSpacing: '-0.02em',
-      }}>
-        {String(value).padStart(2, '0')}
-      </div>
-      <div style={{
-        fontFamily: 'Inter', fontSize: '0.5rem',
-        letterSpacing: '0.25em', textTransform: 'uppercase',
-        color: 'var(--silver)', marginTop: '0.5rem',
-      }}>
-        {label}
-      </div>
-    </div>
-  )
-}
-
-// Next drop: June 15, 2025
-const DROP_DATE = '2025-07-01T12:00:00'
 
 export default function EarlyAccess() {
   const { t } = useLang()
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
-  const timeLeft = useCountdown(DROP_DATE)
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState(null) // 'success' | 'error' | null
 
@@ -144,26 +98,6 @@ export default function EarlyAccess() {
         >
           {t('ea.body')}
         </motion.p>
-
-        {/* Countdown */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          style={{
-            display: 'flex', gap: 'clamp(1.5rem, 5vw, 4rem)',
-            justifyContent: 'center', alignItems: 'center',
-            marginBottom: '4rem',
-          }}
-        >
-          <CountUnit value={timeLeft.days} label={t('ea.days')} />
-          <div style={{ color: 'rgba(255,255,255,0.2)', fontSize: '2rem', fontFamily: "'Playfair Display', serif" }}>·</div>
-          <CountUnit value={timeLeft.hours} label={t('ea.hours')} />
-          <div style={{ color: 'rgba(255,255,255,0.2)', fontSize: '2rem', fontFamily: "'Playfair Display', serif" }}>·</div>
-          <CountUnit value={timeLeft.minutes} label={t('ea.minutes')} />
-          <div style={{ color: 'rgba(255,255,255,0.2)', fontSize: '2rem', fontFamily: "'Playfair Display', serif" }}>·</div>
-          <CountUnit value={timeLeft.seconds} label={t('ea.seconds')} />
-        </motion.div>
 
         {/* Divider */}
         <motion.div

@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
+import { trackInitiateCheckout } from '../lib/analytics'
 import { useLang, T_SUB } from '../i18n/LanguageContext'
 
 export default function CartDrawer() {
@@ -220,6 +221,7 @@ export default function CartDrawer() {
                   </p>
                 </div>
                 <a
+                  onClick={() => trackInitiateCheckout(items, totalPrice)}
                   href={`https://shop.bandotigerss.com/cart/${items.map(i => `${i.variantId}:${i.qty}`).join(',')}`}
                   style={{
                     display: 'block', width: '100%', padding: '1.1rem',

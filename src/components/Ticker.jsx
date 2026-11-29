@@ -3,11 +3,11 @@ import { motion } from 'framer-motion'
 const ITEMS = [
   'Victory Or Death',
   'Bando Tigers',
-  'SS 2025',
+  'FW 2026',
   'Victory Is Reserved For Those Who Are Willing To Pay Its Price',
   'Bando Tigers',
   'Victory Or Death',
-  'SS 2025',
+  'FW 2026',
   'Victory Is Reserved For Those Who Are Willing To Pay Its Price',
 ]
 

@@ -1,3 +1,4 @@
+import { clearConsent } from '../lib/analytics'
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Nav from './Nav'
@@ -83,6 +84,16 @@ export default function LegalPage({ content, page }) {
               <Link key={k} to={l.to} className="tap-link" style={linkStyle}>{t(l.key)} →</Link>
             ))}
             <Link to="/" className="tap-link" style={linkStyle}>{t('legal.home')}</Link>
+            {page === 'cookies' && (
+              <button
+                type="button"
+                className="tap-link"
+                onClick={() => { clearConsent(); window.dispatchEvent(new Event('bt-consent-reset')) }}
+                style={{ ...linkStyle, background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}
+              >
+                Cookievoorkeuren wijzigen →
+              </button>
+            )}
           </div>
         </div>
       </main>
