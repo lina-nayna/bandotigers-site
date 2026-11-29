@@ -39,12 +39,13 @@ export default function StoryPage() {
         </section>
 
         <motion.div {...fade(0.2)} className="story-img" style={{
-          maxWidth: '1100px', margin: '0 auto', padding: '0 4rem',
+          maxWidth: '620px', margin: '0 auto', padding: '0 4rem',
         }}>
           <img
-            src="/images/trui.jpeg"
-            alt="Victory Hoodie en Bando Tigers tee op een auto"
-            style={{ width: '100%', height: 'min(70vh, 640px)', objectFit: 'cover', objectPosition: 'center 45%', display: 'block' }}
+            src="/images/story-bt-tees.jpg"
+            alt="Drie B.T tees aan een rek: zwart, wit en groen, met From the bando to the city op de rug"
+            width="941" height="1672"
+            style={{ width: '100%', height: 'auto', display: 'block' }}
           />
         </motion.div>
 

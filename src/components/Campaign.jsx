@@ -173,10 +173,10 @@ export default function Campaign() {
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           style={{ position: 'relative', overflow: 'hidden', marginTop: '1.5rem' }}
         >
-          <img src="/images/g.jpeg" alt="Bando Tigers campaign" className="campaign-cinematic" style={{
+          <img src="/images/bt-tees-nacht.jpg" alt="B.T tees in zwart, groen en wit aan een rek in een parkeergarage" className="campaign-cinematic" style={{
             width: '100%', height: '70vh', objectFit: 'cover',
-            objectPosition: 'center 25%',
-            filter: 'brightness(0.55) contrast(1.1)',
+            objectPosition: 'center 68%',
+            filter: 'brightness(0.6) contrast(1.05)',
             display: 'block',
           }} />
           <div style={{
@@ -197,9 +197,15 @@ export default function Campaign() {
               lineHeight: 0.9, textTransform: 'uppercase',
               textShadow: '0 4px 40px rgba(0,0,0,0.8)',
             }}>
-              Born to<br />
-              <em style={{ fontStyle: 'italic' }}>Ride</em>
+              From the bando<br />
+              <em style={{ fontStyle: 'italic' }}>to the city</em>
             </h2>
+            <Link to="/shop" className="tap-link" style={{
+              marginTop: '2rem', fontFamily: 'Inter, sans-serif', fontSize: '0.62rem',
+              letterSpacing: '0.28em', textTransform: 'uppercase',
+              color: 'var(--off-white)', textDecoration: 'none',
+              borderBottom: '1px solid rgba(242,237,230,0.5)', paddingBottom: '0.3rem',
+            }}>Shop →</Link>
           </div>
         </motion.div>
 
