@@ -193,8 +193,8 @@ export const products = [
   },
   {
     id: '10',
-    img: 'https://cdn.shopify.com/s/files/1/1047/2036/7957/files/shorts-navy-front-v3.jpg?v=1781925921',
-    productImg: 'https://cdn.shopify.com/s/files/1/1047/2036/7957/files/shorts-navy-front-v3.jpg?v=1781925921',
+    img: '/shorts-navy-front-v4.png',
+    productImg: '/shorts-navy-front-v4.png',
     name: 'BT Swim Short',
     sub: 'Navy Blue',
     price: '€ 24.99',
