@@ -75,7 +75,7 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div style={{ background: 'var(--black)', minHeight: '100vh', cursor: 'none' }}>
+    <div style={{ background: 'var(--black)', minHeight: '100vh' }}>
       <Nav />
       <div style={{ paddingTop: '6rem', maxWidth: '1100px', margin: '0 auto', padding: '8rem 2rem 6rem' }}>
 
@@ -187,7 +187,7 @@ export default function CheckoutPage() {
               <div style={{ marginBottom: '2.5rem' }}>
                 <label style={labelStyle}>Land</label>
                 <select value={form.country} onChange={e => set('country', e.target.value)}
-                  style={{ ...inputStyle, cursor: 'none' }}>
+                  style={{ ...inputStyle, cursor: 'pointer' }}>
                   <option value="BE">België</option>
                   <option value="NL">Nederland</option>
                   <option value="FR">Frankrijk</option>

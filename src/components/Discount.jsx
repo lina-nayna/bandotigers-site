@@ -138,7 +138,7 @@ export default function Discount() {
                   border: '1px solid rgba(242,237,230,0.3)',
                   color: 'var(--off-white)', fontFamily: 'Inter',
                   fontSize: '0.62rem', letterSpacing: '0.2em',
-                  textTransform: 'uppercase', cursor: 'none',
+                  textTransform: 'uppercase', cursor: 'pointer',
                 }}
               >
                 {copied ? t('disc.copied') : t('disc.copy')}
@@ -184,7 +184,7 @@ export default function Discount() {
                     background: '#D4825A', color: '#0a0a0a',
                     border: 'none', fontFamily: 'Inter',
                     fontSize: '0.62rem', letterSpacing: '0.2em',
-                    textTransform: 'uppercase', cursor: 'none',
+                    textTransform: 'uppercase', cursor: 'pointer',
                     whiteSpace: 'nowrap', flexShrink: 0, fontWeight: 600,
                   }}
                 >

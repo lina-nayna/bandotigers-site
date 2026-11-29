@@ -29,7 +29,7 @@ function ProductCard({ product, index }) {
       transition={{ duration: 0.9, delay: index * 0.12, ease: [0.16, 1, 0.3, 1] }}
       onMouseEnter={() => CAN_HOVER && setHovered(true)}
       onMouseLeave={() => { setHovered(false); setPickingSize(false) }}
-      style={{ position: 'relative', cursor: 'none' }}
+      style={{ position: 'relative' }}
     >
       {/* Image wrapper */}
       <div className={`card-media${product.category === 'short' ? ' card-media--wide' : ''}`} style={{ position: 'relative', overflow: 'hidden', aspectRatio: '3/4', background: '#111' }}>
@@ -71,7 +71,7 @@ function ProductCard({ product, index }) {
                     flex: 1, fontSize: '0.62rem', letterSpacing: '0.1em',
                     textTransform: 'uppercase', color: 'var(--black)',
                     background: 'var(--off-white)', padding: '0.65rem 0',
-                    border: 'none', cursor: 'none',
+                    border: 'none', cursor: 'pointer',
                     fontFamily: 'Inter, sans-serif',
                   }}
                 >
@@ -88,7 +88,7 @@ function ProductCard({ product, index }) {
                   flex: 1, fontSize: '0.62rem', letterSpacing: '0.2em',
                   textTransform: 'uppercase', color: 'var(--black)',
                   background: 'var(--off-white)', padding: '0.65rem 0',
-                  border: 'none', cursor: 'none',
+                  border: 'none', cursor: 'pointer',
                   fontFamily: 'Inter, sans-serif', textAlign: 'center',
                 }}
               >

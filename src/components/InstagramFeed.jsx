@@ -31,7 +31,7 @@ function PostCard({ post, index }) {
       style={{
         display: 'block', position: 'relative',
         aspectRatio: '1/1', overflow: 'hidden',
-        background: '#111', cursor: 'none',
+        background: '#111', cursor: 'pointer',
         textDecoration: 'none',
       }}
       whileHover="hover"

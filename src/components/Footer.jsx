@@ -71,7 +71,7 @@ export default function Footer() {
             />
             <button type="submit" className="form-submit" style={{
               background: done ? '#2a6b00' : 'var(--off-white)',
-              color: 'var(--black)', border: 'none', cursor: 'none',
+              color: 'var(--black)', border: 'none', cursor: 'pointer',
               padding: '0.9rem 1.75rem', fontSize: '0.65rem',
               letterSpacing: '0.18em', textTransform: 'uppercase',
               fontFamily: 'Inter, sans-serif', whiteSpace: 'nowrap',

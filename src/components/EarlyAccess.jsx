@@ -162,7 +162,7 @@ export default function EarlyAccess() {
                     background: 'var(--off-white)', color: 'var(--black)',
                     border: 'none', fontFamily: 'Inter',
                     fontSize: '0.62rem', letterSpacing: '0.2em',
-                    textTransform: 'uppercase', cursor: 'none',
+                    textTransform: 'uppercase', cursor: 'pointer',
                     whiteSpace: 'nowrap', flexShrink: 0,
                   }}
                 >

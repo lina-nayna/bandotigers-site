@@ -71,7 +71,7 @@ export default function CartDrawer() {
                 onClick={() => setIsOpen(false)}
                 style={{
                   background: 'none', border: 'none',
-                  color: 'var(--silver)', cursor: 'none',
+                  color: 'var(--silver)', cursor: 'pointer',
                   fontSize: '1.2rem', lineHeight: 1,
                   padding: '0.5rem',
                 }}
@@ -151,7 +151,7 @@ export default function CartDrawer() {
                             background: 'transparent',
                             border: '1px solid rgba(255,255,255,0.15)',
                             color: 'var(--silver)', fontFamily: 'Inter',
-                            cursor: 'none', fontSize: '0.9rem',
+                            cursor: 'pointer', fontSize: '0.9rem',
                           }}>−</button>
                           <span style={{
                             fontFamily: 'Inter', fontSize: '0.75rem',
@@ -163,14 +163,14 @@ export default function CartDrawer() {
                             background: 'transparent',
                             border: '1px solid rgba(255,255,255,0.15)',
                             color: 'var(--silver)', fontFamily: 'Inter',
-                            cursor: 'none', fontSize: '0.9rem',
+                            cursor: 'pointer', fontSize: '0.9rem',
                           }}>+</button>
                           <button onClick={() => removeItem(item.key)} style={{
                             marginLeft: 'auto', background: 'none',
                             border: 'none', color: 'rgba(255,255,255,0.3)',
                             fontFamily: 'Inter', fontSize: '0.6rem',
                             letterSpacing: '0.1em', textTransform: 'uppercase',
-                            cursor: 'none',
+                            cursor: 'pointer',
                           }}>
                             {t('cart.remove')}
                           </button>
@@ -242,7 +242,7 @@ export default function CartDrawer() {
                     textAlign: 'center', border: '1px solid rgba(255,255,255,0.1)',
                     fontFamily: 'Inter', fontSize: '0.62rem',
                     letterSpacing: '0.2em', textTransform: 'uppercase',
-                    cursor: 'none',
+                    cursor: 'pointer',
                   }}
                 >
                   {t('cart.continue')}

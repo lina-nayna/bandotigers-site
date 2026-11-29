@@ -85,7 +85,7 @@ export default function Nav() {
             className="nav-cart"
             style={{
               background: 'none', border: 'none',
-              cursor: 'none', position: 'relative',
+              cursor: 'pointer', position: 'relative',
               display: 'flex', alignItems: 'center', gap: '0.5rem',
               color: 'var(--silver)', fontFamily: 'Inter',
               fontSize: '0.65rem', letterSpacing: '0.15em',
@@ -128,7 +128,7 @@ export default function Nav() {
           onClick={() => setMenuOpen(o => !o)}
           style={{
             display: 'none', flexDirection: 'column', gap: '5px',
-            background: 'none', border: 'none', cursor: 'none',
+            background: 'none', border: 'none', cursor: 'pointer',
             padding: '4px',
           }}
           className="nav-hamburger"

@@ -42,7 +42,7 @@ export default function ProductPage() {
   }
 
   return (
-    <div style={{ background: 'var(--black)', minHeight: '100vh', cursor: 'none' }}>
+    <div style={{ background: 'var(--black)', minHeight: '100vh' }}>
       <Nav />
 
       <div style={{ paddingTop: '6rem' }}>
@@ -152,7 +152,7 @@ export default function ProductPage() {
                       border: `1px solid ${selectedSize === size ? 'var(--off-white)' : 'rgba(255,255,255,0.12)'}`,
                       fontFamily: 'Inter', fontSize: '0.62rem',
                       letterSpacing: '0.08em', textTransform: 'uppercase',
-                      cursor: 'none', transition: 'all 0.2s',
+                      cursor: 'pointer', transition: 'all 0.2s',
                     }}
                     onMouseEnter={e => { if (selectedSize !== size) { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.4)'; e.currentTarget.style.color = 'var(--off-white)' } }}
                     onMouseLeave={e => { if (selectedSize !== size) { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)'; e.currentTarget.style.color = 'var(--silver)' } }}
@@ -171,7 +171,7 @@ export default function ProductPage() {
                 textAlign: 'center', border: '1px solid rgba(255,255,255,0.1)',
                 fontFamily: 'Inter', fontSize: '0.65rem',
                 letterSpacing: '0.28em', textTransform: 'uppercase',
-                marginBottom: '0.8rem', cursor: 'none',
+                marginBottom: '0.8rem', cursor: 'pointer',
               }}>
                 {t('pp.soon')}
               </button>
@@ -186,7 +186,7 @@ export default function ProductPage() {
                   textAlign: 'center', border: selectedSize ? 'none' : '1px solid rgba(255,255,255,0.1)',
                   fontFamily: 'Inter', fontSize: '0.65rem',
                   letterSpacing: '0.28em', textTransform: 'uppercase',
-                  marginBottom: '0.8rem', cursor: 'none',
+                  marginBottom: '0.8rem', cursor: 'pointer',
                   transition: 'all 0.3s',
                 }}
               >

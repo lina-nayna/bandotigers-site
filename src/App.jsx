@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
-import { motion, useMotionValue, useSpring } from 'framer-motion'
 // Vercel Web Analytics: bezoekersaantallen zonder cookies, dus zonder toestemming.
 // Aanzetten in Vercel: Project -> Analytics -> Enable.
 import { Analytics } from '@vercel/analytics/react'
@@ -32,48 +31,6 @@ import { CartProvider } from './context/CartContext'
 import { trackPageView } from './lib/analytics'
 import { LanguageProvider } from './i18n/LanguageContext'
 import './index.css'
-
-function Cursor() {
-  const cursorX = useMotionValue(-100)
-  const cursorY = useMotionValue(-100)
-  const ringX = useSpring(useMotionValue(-100), { stiffness: 80, damping: 20 })
-  const ringY = useSpring(useMotionValue(-100), { stiffness: 80, damping: 20 })
-  const [cursorHover, setCursorHover] = useState(false)
-
-  useEffect(() => {
-    const move = (e) => {
-      cursorX.set(e.clientX - 3)
-      cursorY.set(e.clientY - 3)
-      ringX.set(e.clientX - 20)
-      ringY.set(e.clientY - 20)
-    }
-    window.addEventListener('mousemove', move)
-
-    const onEnter = () => setCursorHover(true)
-    const onLeave = () => setCursorHover(false)
-    document.querySelectorAll('a, button, [data-cursor]').forEach(el => {
-      el.addEventListener('mouseenter', onEnter)
-      el.addEventListener('mouseleave', onLeave)
-    })
-
-    return () => window.removeEventListener('mousemove', move)
-  }, [])
-
-  return (
-    <>
-      <motion.div className="cursor-dot" style={{ left: cursorX, top: cursorY }} />
-      <motion.div
-        className="cursor-ring"
-        style={{
-          left: ringX,
-          top: ringY,
-          transform: cursorHover ? 'scale(2.2)' : 'scale(1)',
-          borderColor: cursorHover ? 'var(--orange)' : 'var(--off-white)',
-        }}
-      />
-    </>
-  )
-}
 
 /* Bij een paginawissel onthoudt de browser hoe ver je gescrold stond.
    Klik je onderaan de homepage op "View All Pieces", dan kom je dus
@@ -133,7 +90,6 @@ function HomePage() {
 }
 
 export default function App() {
-  const isMobile = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
 
   return (
     <BrowserRouter>
@@ -141,7 +97,6 @@ export default function App() {
       <CartProvider>
         <ScrollToTop />
         <RouteTracker />
-        {!isMobile && <Cursor />}
         <CartDrawer />
         <Routes>
           <Route path="/" element={<HomePage />} />

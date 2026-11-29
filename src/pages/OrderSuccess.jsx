@@ -4,7 +4,7 @@ import Nav from '../components/Nav'
 
 export default function OrderSuccess() {
   return (
-    <div style={{ background: 'var(--black)', minHeight: '100vh', cursor: 'none' }}>
+    <div style={{ background: 'var(--black)', minHeight: '100vh' }}>
       <Nav />
       <div style={{
         display: 'flex', flexDirection: 'column',

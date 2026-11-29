@@ -40,7 +40,7 @@ function ProductCard({ product, index }) {
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.7, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
       onClick={() => navigate(`/product/${product.handle}`)}
-      style={{ cursor: 'none', position: 'relative' }}
+      style={{ cursor: 'pointer', position: 'relative' }}
     >
       {/* Tag */}
       {product.tag && (
@@ -95,7 +95,7 @@ function ProductCard({ product, index }) {
                     color: 'var(--black)', fontFamily: 'Inter',
                     fontSize: '0.6rem', letterSpacing: '0.1em',
                     textTransform: 'uppercase', padding: '10px 0',
-                    cursor: 'none',
+                    cursor: 'pointer',
                   }}
                 >
                   {size}
@@ -112,7 +112,7 @@ function ProductCard({ product, index }) {
                   color: 'var(--black)', fontFamily: 'Inter',
                   fontSize: '0.6rem', letterSpacing: '0.25em',
                   textTransform: 'uppercase', padding: '10px 12px',
-                  cursor: 'none', transition: 'all 0.2s',
+                  cursor: 'pointer', transition: 'all 0.2s',
                 }}
               >
                 {t('card.buy')}
@@ -125,7 +125,7 @@ function ProductCard({ product, index }) {
                   color: '#f2ede6', fontFamily: 'Inter',
                   fontSize: '0.6rem', letterSpacing: '0.25em',
                   textTransform: 'uppercase', padding: '10px 12px',
-                  cursor: 'none', transition: 'all 0.2s',
+                  cursor: 'pointer', transition: 'all 0.2s',
                 }}
               >
                 {t('card.add')}
