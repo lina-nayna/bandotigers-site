@@ -6,6 +6,7 @@ import Footer from '../components/Footer'
 import { useCart } from '../context/CartContext'
 import { products } from '../data/products'
 import PriceTag from '../components/PriceTag'
+import { buyNow } from '../lib/buyNow'
 import { useLang, T_SUB } from '../i18n/LanguageContext'
 
 /* Zie Collection.jsx: hover bestaat niet op een touchscreen, dus de
@@ -24,8 +25,10 @@ function ProductCard({ product, index }) {
   const { addItem } = useCart()
   const [pickingSize, setPickingSize] = useState(false)
 
+  // pickingSize: false, 'buy' (meteen naar checkout) of 'add' (in winkelmand)
   const handlePick = (e, size) => {
     e.stopPropagation()
+    if (pickingSize === 'buy' && buyNow(product, size)) return
     addItem(product, size)
     setPickingSize(false)
   }
@@ -100,20 +103,34 @@ function ProductCard({ product, index }) {
               ))}
             </div>
           ) : (
-            <button
-              onClick={(e) => { e.stopPropagation(); setPickingSize(true) }}
-              className="card-add"
-              style={{
-                background: 'none', border: '1px solid rgba(255,255,255,0.3)',
-                color: '#f2ede6', fontFamily: 'Inter',
-                fontSize: '0.6rem', letterSpacing: '0.25em',
-                textTransform: 'uppercase', padding: '10px 24px',
-                cursor: 'none', width: '100%',
-                transition: 'all 0.2s',
-              }}
-            >
-              {t('card.add')}
-            </button>
+            <div style={{ display: 'flex', gap: '0.5rem', width: '100%' }}>
+              <button
+                onClick={(e) => { e.stopPropagation(); setPickingSize('buy') }}
+                className="card-add"
+                style={{
+                  flex: 1, background: 'var(--off-white)', border: '1px solid var(--off-white)',
+                  color: 'var(--black)', fontFamily: 'Inter',
+                  fontSize: '0.6rem', letterSpacing: '0.25em',
+                  textTransform: 'uppercase', padding: '10px 12px',
+                  cursor: 'none', transition: 'all 0.2s',
+                }}
+              >
+                {t('card.buy')}
+              </button>
+              <button
+                onClick={(e) => { e.stopPropagation(); setPickingSize('add') }}
+                className="card-add"
+                style={{
+                  flex: 1, background: 'none', border: '1px solid rgba(255,255,255,0.3)',
+                  color: '#f2ede6', fontFamily: 'Inter',
+                  fontSize: '0.6rem', letterSpacing: '0.25em',
+                  textTransform: 'uppercase', padding: '10px 12px',
+                  cursor: 'none', transition: 'all 0.2s',
+                }}
+              >
+                {t('card.add')}
+              </button>
+            </div>
           )}
         </motion.div>
       </div>

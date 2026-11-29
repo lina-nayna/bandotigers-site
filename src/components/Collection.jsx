@@ -4,6 +4,7 @@ import { motion, useInView } from 'framer-motion'
 import { products } from '../data/products'
 import { useCart } from '../context/CartContext'
 import PriceTag from './PriceTag'
+import { buyNow } from '../lib/buyNow'
 import { useLang, T_SUB } from '../i18n/LanguageContext'
 
 /* Een telefoon kent geen 'hover'. Tikt iemand toch op een kaart, dan
@@ -64,7 +65,7 @@ function ProductCard({ product, index }) {
               {product.sizes.map(size => (
                 <button
                   key={size}
-                  onClick={() => { addItem(product, size); setPickingSize(false) }}
+                  onClick={() => { if (!buyNow(product, size)) { addItem(product, size); setPickingSize(false) } }}
                   className="size-btn"
                   style={{
                     flex: 1, fontSize: '0.62rem', letterSpacing: '0.1em',

@@ -222,3 +222,28 @@ body {
   .sale-long { display: none; }
   .sale-short { display: inline; }
 }
+
+/* Groot touchscreen (tablet, touchlaptop): breed genoeg voor de desktop-
+   layout, maar zonder hover. De knoppen die anders pas bij muis-hover over
+   de foto verschijnen, staan hier daarom altijd zichtbaar onder de foto,
+   net als op een telefoon. */
+@media (hover: none) and (min-width: 769px) {
+  .card-media {
+    aspect-ratio: auto !important;
+    overflow: visible !important;
+    background: transparent !important;
+  }
+  .card-media > img,
+  .card-media > * > img { height: auto !important; aspect-ratio: 3/4 !important; }
+  .card-media--wide > img,
+  .card-media--wide > * > img { aspect-ratio: 1 / 1 !important; }
+  .card-actions {
+    position: static !important;
+    opacity: 1 !important;
+    background: none !important;
+    padding: 0.75rem 0 0 !important;
+    display: flex !important;
+    gap: 0.5rem !important;
+  }
+  .card-buy, .card-info { padding-top: 1rem !important; padding-bottom: 1rem !important; }
+}
