@@ -195,12 +195,13 @@ body {
 .card-media--wide img,
 .card-media--wide > * > img {
   object-fit: contain !important;
+  filter: none !important;
 }
 
 @media (min-width: 769px) {
   .card-media--wide {
     aspect-ratio: 1 / 1 !important;
-    padding: 7% !important;
+    padding: 0 !important;
   }
 }
 
@@ -211,7 +212,7 @@ body {
   .card-media--wide > img,
   .card-media--wide > * > img {
     aspect-ratio: 1 / 1 !important;
-    padding: 6% !important;
+    padding: 0 !important;
   }
 }
 
