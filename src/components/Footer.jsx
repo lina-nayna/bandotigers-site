@@ -137,7 +137,7 @@ export default function Footer() {
               { label: t('footer.all'), href: '/#collection' },
               { label: 'Hoodies', href: '/#collection' },
               { label: 'T-Shirts', href: '/#collection' },
-              { label: 'Lookbook', href: '/#lookbook' },
+              { label: 'Shorts', href: '/shop' },
             ],
           },
           {
