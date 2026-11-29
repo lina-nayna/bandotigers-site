@@ -8,7 +8,7 @@ import { useLang } from '../i18n/LanguageContext'
    en onder iets weg). */
 const SLIDES = [
   { src: '/images/hero-motor.jpeg',   pos: 'center 45%' },
-  { src: '/images/hero-crew.jpeg',    pos: 'center 30%' },
+  { src: '/images/hero-crew.jpeg',    pos: 'center 12%' },
   { src: '/images/hero-gklasse.jpeg', pos: 'center 55%' },
   { src: '/images/hero-auto.jpeg',    pos: 'center 50%' },
   { src: '/images/g.jpeg',            pos: 'center 30%' },
