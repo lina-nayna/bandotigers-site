@@ -132,8 +132,8 @@ export const products = [
   },
   {
     id: '11',
-    img: '/shirt-bandotigers-wit.jpg',
-    productImg: '/shirt-bandotigers-wit.jpg',
+    img: '/shirt-bandotigers-wit.webp',
+    productImg: '/shirt-bandotigers-wit.webp',
     name: 'Bando tigers Tee',
     sub: 'White',
     price: '€ 49.95',
