@@ -24,6 +24,8 @@ import PrivacyPage from './pages/PrivacyPage'
 import TermsPage from './pages/TermsPage'
 import CookiePage from './pages/CookiePage'
 import ShopPage from './pages/ShopPage'
+import ContactPage from './pages/ContactPage'
+import StoryPage from './pages/StoryPage'
 import CartDrawer from './components/CartDrawer'
 import CookieConsent from './components/CookieConsent'
 import { CartProvider } from './context/CartContext'
@@ -150,6 +152,8 @@ export default function App() {
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/cookies" element={<CookiePage />} />
           <Route path="/shop" element={<ShopPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/story" element={<StoryPage />} />
         </Routes>
         <CookieConsent />
         <Analytics />

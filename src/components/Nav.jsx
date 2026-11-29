@@ -24,8 +24,8 @@ export default function Nav() {
 
   const links = [
     { label: t('nav.shop'),    href: '/shop' },
-    { label: t('nav.story'),   href: '/#manifesto' },
-    { label: t('nav.contact'), href: 'mailto:bandotiger@hotmail.com' },
+    { label: t('nav.story'),   href: '/story' },
+    { label: t('nav.contact'), href: '/contact' },
   ]
 
   return (

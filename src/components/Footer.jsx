@@ -112,6 +112,7 @@ export default function Footer() {
             {[
               { label: 'IG', href: 'https://www.instagram.com/bandotigers' },
               { label: 'TT', href: 'https://www.tiktok.com/@bandotigers' },
+              { label: 'SC', href: 'https://www.snapchat.com/add/bandotigers' },
             ].map(s => (
               <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="footer-social" style={{
                 width: '36px', height: '36px',
@@ -142,7 +143,7 @@ export default function Footer() {
           {
             title: 'Info',
             links: [
-              { label: t('footer.ourstory'), href: '/#manifesto' },
+              { label: t('footer.ourstory'), href: '/story' },
               { label: 'Early Access', href: '/#early-access' },
               { label: t('footer.returns'), href: '/terms#herroeping' },
               { label: t('footer.shipping'), href: '/terms#verzending' },
@@ -151,6 +152,7 @@ export default function Footer() {
           {
             title: 'Contact',
             links: [
+              { label: t('nav.contact') + ' →', href: '/contact' },
               { label: 'Instagram DM', href: 'https://www.instagram.com/bandotigers', external: true },
               { label: 'bandotiger@hotmail.com', href: 'mailto:bandotiger@hotmail.com', external: true },
             ],
