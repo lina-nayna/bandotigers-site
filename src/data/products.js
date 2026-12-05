@@ -220,7 +220,7 @@ export const products = [
    met de prijs bij het afrekenen. */
 export const SALE = {
   active: true,
-  percent: 60,
+  percent: 40,
   label: 'Black Friday',
 }
 
