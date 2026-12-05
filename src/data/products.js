@@ -221,7 +221,8 @@ export const products = [
 export const SALE = {
   active: true,
   percent: 40,
-  label: 'Black Friday',
+  label: 'Sale',
+  banner: false, // true = balk bovenaan de site tonen
 }
 
 export function basePrice(product) {

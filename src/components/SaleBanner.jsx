@@ -6,7 +6,7 @@ export const SALE_BANNER_HEIGHT = 36
 
 export default function SaleBanner() {
   const { t } = useLang()
-  if (!SALE.active) return null
+  if (!SALE.active || !SALE.banner) return null
   return (
     <div style={{
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 101,
